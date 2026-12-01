@@ -357,9 +357,13 @@
     return s;
   };
 
-  /* Content that took the place of a loader fades in. */
+  /* Content that took the place of a loader fades in. Never a table
+     part: browsers do not all animate those well (after an opacity
+     animation on a tbody some leave its cells' text unpainted until
+     something else forces a repaint), so a table's rows simply appear. */
+  const TABLE_PART = /^(TABLE|THEAD|TBODY|TFOOT|TR|TD|TH|CAPTION|COLGROUP|COL)$/;
   OD.fadeIn = el => {
-    if (!el || reduced.matches) return;
+    if (!el || reduced.matches || TABLE_PART.test(el.tagName)) return;
     el.classList.remove('is-fading-in');
     void el.offsetWidth;
     el.classList.add('is-fading-in');
